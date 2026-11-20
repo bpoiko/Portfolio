@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Braylon Parker</title>
-  <meta name="description" content="Braylon Parker is a computer science student at Sacramento State and a systems software engineer intern at Intel, working toward GPU and ML systems engineering.">
+  <meta name="description" content="Braylon Parker is a computer science student at Sacramento State and a systems software engineer intern at Intel, building GPU and ML systems.">
   <meta name="theme-color" content="#fff8e5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#101014" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
@@ -31,6 +31,7 @@
         <span><b>∆</b> 2026-06 · Intel · systems software engineer intern · current</span>
         <span><b>∆</b> 2025-10 · Sacramento State · software engineer intern · completed</span>
         <span><b>∆</b> 2025-09 · College of ECS · student dean assistant · completed</span>
+        <span><b>∆</b> personal · HGIC · disaggregated LLM inference · in progress</span>
         <span><b>∆</b> personal · local LLM stack · vLLM · WSL2</span>
         <span><b>∆</b> personal · Code2Code · React · Firebase</span>
         <span><b>∆</b> learning · mlsys · GPU and ML systems practice</span>
@@ -40,6 +41,7 @@
         <span><b>∆</b> 2026-06 · Intel · systems software engineer intern · current</span>
         <span><b>∆</b> 2025-10 · Sacramento State · software engineer intern · completed</span>
         <span><b>∆</b> 2025-09 · College of ECS · student dean assistant · completed</span>
+        <span><b>∆</b> personal · HGIC · disaggregated LLM inference · in progress</span>
         <span><b>∆</b> personal · local LLM stack · vLLM · WSL2</span>
         <span><b>∆</b> personal · Code2Code · React · Firebase</span>
         <span><b>∆</b> learning · mlsys · GPU and ML systems practice</span>
@@ -65,7 +67,7 @@
         <div>
           <p class="kicker">Computer science · Systems software</p>
           <h1>Braylon Parker</h1>
-          <p class="mast-role">Systems software engineer intern · Sacramento State</p>
+          <p class="mast-role">Systems software engineer intern · Intel</p>
         </div>
         <div class="mast-actions">
           <button type="button" class="chip-btn" id="theme-toggle" aria-pressed="false">Light</button>
@@ -86,8 +88,8 @@
       <section id="overview" aria-labelledby="overview-heading">
         <p class="form-id">Form BP-00 · Index of records</p>
         <h2 id="overview-heading">Overview</h2>
-        <p class="lede">Working toward GPU and ML systems engineering, where computer architecture meets machine learning.</p>
-        <p>I study computer science at Sacramento State and work as a systems software engineer intern at Intel. The direction I want is the layer between hardware and machine-learning systems.</p>
+        <p class="lede">Building systems software at the intersection of computer architecture, GPU platforms, and machine learning.</p>
+        <p>I study computer science at Sacramento State and work as a systems software engineer intern at Intel, where I bring up hardware, build inference benchmarks, and automate validation workflows.</p>
         <p class="note">Practice for that path is in <a href="https://github.com/bpoiko/mlsys">mlsys</a>, a personal learning repository. It is study, separate from my internships.</p>
         <dl class="facts">
           <div>
@@ -105,6 +107,10 @@
           <div>
             <dt>Expected</dt>
             <dd><time datetime="2028-05">May 2028</time></dd>
+          </div>
+          <div>
+            <dt>Availability</dt>
+            <dd>Internships from June 2027</dd>
           </div>
         </dl>
       </section>
@@ -128,15 +134,19 @@
           <div class="record-body">
             <p class="when"><time datetime="2026-06">June 2026</time> – Present</p>
             <ul>
-              <li>Brought up and validated 10+ post-silicon desktop and laptop platforms across customer OEM systems and internal Intel validation boards.</li>
-              <li>Built Python and PowerShell automation used across multiple teams, turning setup processes that previously took 20+ minutes into one-click workflows.</li>
-              <li>Co-led Linux-based AI workload benchmarking on GPUs, comparing inference latency, throughput, and memory usage to evaluate platform performance.</li>
-              <li>Automated validation and benchmarking workflows to make repeated testing more consistent and reduce manual setup.</li>
+              <li>Brought up and validated soon-to-release Intel silicon across 10+ post-silicon validation, laptop, and desktop platforms for customer OEM and internal designs.</li>
+              <li>Built Python and PowerShell system-preparation tooling used by 14+ engineers across 2–4 teams, turning 20+ minute manual setups into one-click workflows.</li>
+              <li>Built automated LLM benchmark suites with vLLM, PyTorch, and OpenVINO to measure time to first token, prefill, latency, memory use, and expert fill across dense, Mixture-of-Experts, and FP8-to-FP32 models.</li>
+              <li>Enabled XPU support through an alternative inference framework, improving time to first token and overall response time by approximately 20%.</li>
+              <li>Benchmarked inference side by side on integrated and discrete GPUs from multiple vendors, and tested agent harnesses including Hermes, DeepSeek Harness, and OpenCode.</li>
             </ul>
             <ul class="tags" aria-label="Tools in this role">
               <li>Python</li>
               <li>PowerShell</li>
               <li>Linux</li>
+              <li>vLLM</li>
+              <li>PyTorch</li>
+              <li>OpenVINO</li>
             </ul>
           </div>
         </article>
@@ -185,6 +195,18 @@
         <article class="record record-live">
           <p class="record-id">P-01</p>
           <div class="record-head">
+            <h3>Heterogeneous Inference Cluster (HGIC)</h3>
+            <p class="org">Personal · In progress · Winter 2026</p>
+            <p class="status">In progress</p>
+          </div>
+          <div class="record-body">
+            <p>Designing disaggregated LLM inference with prefill on an RTX 5070 Ti, KV cache streamed over a direct Ethernet link, and decode on an Apple M4 Mac mini. Building a custom inference engine, KV format, transport, and scheduler to evaluate when shipping the cache is better than recomputing prefill.</p>
+          </div>
+        </article>
+
+        <article class="record record-live">
+          <p class="record-id">P-02</p>
+          <div class="record-head">
             <h3>Local LLM inference stack</h3>
             <p class="org">Personal · vLLM · WSL2 · Hermes Agent</p>
             <p class="status">Personal</p>
@@ -195,7 +217,7 @@
         </article>
 
         <article class="record record-done">
-          <p class="record-id">P-02</p>
+          <p class="record-id">P-03</p>
           <div class="record-head">
             <h3>Code2Code</h3>
             <p class="org">Personal</p>
@@ -211,7 +233,7 @@
         </article>
 
         <article class="record record-paper">
-          <p class="record-id">P-03</p>
+          <p class="record-id">P-04</p>
           <div class="record-head">
             <h3>Parker MiniPlayer</h3>
             <p class="org">Personal · Electron</p>
@@ -233,7 +255,7 @@
         </article>
 
         <article class="record record-study">
-          <p class="record-id">P-04</p>
+          <p class="record-id">P-05</p>
           <div class="record-head">
             <h3>mlsys</h3>
             <p class="org">Learning repository</p>
@@ -266,6 +288,7 @@
             <ul>
               <li>GPA 3.6. Three-time Dean’s Honor List.</li>
               <li>Conditionally admitted to the blended B.S./M.S. program. Graduate coursework is planned for Spring 2027, and the M.S. is expected in Fall 2029.</li>
+              <li>Coursework includes computer architecture, data structures and algorithms, applied linear algebra, discrete structures, combinatorics, and computer software engineering.</li>
             </ul>
           </div>
         </article>
@@ -280,14 +303,14 @@
                 <li>JavaScript</li>
                 <li>Java</li>
                 <li>SQL</li>
-                <li>C and C++, basic</li>
+                <li>C and C++</li>
+                <li>PowerShell</li>
               </ul>
             </section>
             <section aria-labelledby="skill-tools">
               <h4 id="skill-tools">Tools</h4>
               <ul class="tags">
                 <li>Pandas</li>
-                <li>PowerShell</li>
                 <li>Linux and WSL2</li>
                 <li>Git and GitHub</li>
                 <li>vLLM, PyTorch, and OpenVINO</li>
@@ -300,6 +323,7 @@
                 <li>Validation and workflow automation</li>
                 <li>Data processing</li>
                 <li>LLM inference benchmarking</li>
+                <li>GPU systems and heterogeneous inference</li>
               </ul>
             </section>
           </div>
@@ -311,12 +335,18 @@
       <section id="contact" aria-labelledby="contact-heading">
         <p class="form-id">Form BP-04 · Reach me</p>
         <h2 id="contact-heading">Contact</h2>
-        <p>Email is the direct line. A current resume is available on request.</p>
+        <p>Email is the direct line. I am available for internships from June 2027 onward.</p>
         <ul class="contact-links">
           <li>
             <a href="mailto:parkerworks42@gmail.com">
               <span>Email</span>
               <span>parkerworks42@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <a href="tel:+12483881251">
+              <span>Phone</span>
+              <span>(248) 388-1251</span>
             </a>
           </li>
           <li>
