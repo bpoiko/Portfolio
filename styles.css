@@ -544,6 +544,10 @@ h2 {
   margin-top: 0.4rem;
 }
 
+.record-body .tags li + li {
+  margin-top: 0;
+}
+
 .tags {
   display: flex;
   flex-wrap: wrap;
