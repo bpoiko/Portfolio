@@ -32,6 +32,7 @@
         <span><b>∆</b> 2025-10 · Sacramento State · software engineer intern · completed</span>
         <span><b>∆</b> 2025-09 · College of ECS · student dean assistant · completed</span>
         <span><b>∆</b> personal · HGIC · disaggregated LLM inference · in progress</span>
+        <span><b>∆</b> 2026-12 · conflict of interest checker · FPPC recognized</span>
         <span><b>∆</b> personal · local LLM stack · vLLM · WSL2</span>
         <span><b>∆</b> personal · Code2Code · React · Firebase</span>
         <span><b>∆</b> learning · mlsys · GPU and ML systems practice</span>
@@ -42,6 +43,7 @@
         <span><b>∆</b> 2025-10 · Sacramento State · software engineer intern · completed</span>
         <span><b>∆</b> 2025-09 · College of ECS · student dean assistant · completed</span>
         <span><b>∆</b> personal · HGIC · disaggregated LLM inference · in progress</span>
+        <span><b>∆</b> 2026-12 · conflict of interest checker · FPPC recognized</span>
         <span><b>∆</b> personal · local LLM stack · vLLM · WSL2</span>
         <span><b>∆</b> personal · Code2Code · React · Firebase</span>
         <span><b>∆</b> learning · mlsys · GPU and ML systems practice</span>
@@ -89,7 +91,7 @@
         <p class="form-id">Form BP-00 · Index of records</p>
         <h2 id="overview-heading">Overview</h2>
         <p class="lede">Building systems software at the intersection of computer architecture, GPU platforms, and machine learning.</p>
-        <p>I study computer science at Sacramento State and work as a systems software engineer intern at Intel, where I bring up hardware, build inference benchmarks, and automate validation workflows.</p>
+        <p>I study computer science at Sacramento State and work as a systems software engineer intern at Intel, where I write SYCL kernels for LLM inference, build benchmark suites, and bring up and validate new silicon.</p>
         <p class="note">Practice for that path is in <a href="https://github.com/bpoiko/mlsys">mlsys</a>, a personal learning repository. It is study, separate from my internships.</p>
         <dl class="facts">
           <div>
@@ -134,13 +136,15 @@
           <div class="record-body">
             <p class="when"><time datetime="2026-06">June 2026</time> – Present</p>
             <ul>
-              <li>Brought up and validated soon-to-release Intel silicon across 10+ post-silicon validation, laptop, and desktop platforms for customer OEM and internal designs.</li>
-              <li>Built Python and PowerShell system-preparation tooling used by 14+ engineers across 2–4 teams, turning 20+ minute manual setups into one-click workflows.</li>
-              <li>Built automated LLM benchmark suites with vLLM, PyTorch, and OpenVINO to measure time to first token, prefill, latency, memory use, and expert fill across dense, Mixture-of-Experts, and FP8-to-FP32 models.</li>
-              <li>Enabled XPU support through an alternative inference framework, improving time to first token and overall response time by approximately 20%.</li>
-              <li>Benchmarked inference side by side on integrated and discrete GPUs from multiple vendors, and tested agent harnesses including Hermes, DeepSeek Harness, and OpenCode.</li>
+              <li>Added XPU support to FreeToken, which had none, through a CPU/XPU hybrid Mixture-of-Experts offload with SYCL kernels and BF16 weights staged into XPU-resident slots, improving time to first token and response time by about 20%.</li>
+              <li>Built cross-platform LLM benchmark suites with vLLM, PyTorch, and OpenVINO that log time to first token, prefill, latency, memory, and expert fill for dense, Mixture-of-Experts, and FP8 models. Used the results to size the gap between integrated and discrete GPUs, mostly compute and memory bandwidth, for a client engineering team of about 7.</li>
+              <li>Brought up and validated soon-to-release Intel silicon on 10+ post-silicon validation, laptop, and desktop platforms for customer OEM and internal designs, debugging driver workflows and Windows internals down to root cause.</li>
+              <li>Set up test environments for modern standby, memory stability, P1/P2 stability, and clock tracing to isolate where failures start.</li>
+              <li>Set up internal tooling for SoC telemetry, battery life, and developmental panel testing, and enabled XPU telemetry collection on hardware that had no telemetry path.</li>
+              <li>Built Python and PowerShell automation that turned one-by-one test startup, configuration, and result validation into an automated suite, cutting a 20+ minute manual setup to one click. Used by 14+ engineers across 2–4 teams.</li>
             </ul>
             <ul class="tags" aria-label="Tools in this role">
+              <li>SYCL</li>
               <li>Python</li>
               <li>PowerShell</li>
               <li>Linux</li>
@@ -196,16 +200,51 @@
           <p class="record-id">P-01</p>
           <div class="record-head">
             <h3>Heterogeneous Inference Cluster (HGIC)</h3>
-            <p class="org">Personal · In progress · Winter 2026</p>
+            <p class="org">Personal · Winter 2026</p>
             <p class="status">In progress</p>
           </div>
           <div class="record-body">
-            <p>Designing disaggregated LLM inference with prefill on an RTX 5070 Ti, KV cache streamed over a direct Ethernet link, and decode on an Apple M4 Mac mini. Building a custom inference engine, KV format, transport, and scheduler to evaluate when shipping the cache is better than recomputing prefill.</p>
+            <ul>
+              <li>Built a multi-node cluster over Tailscale across an RTX 5070 Ti under WSL2, an M4 Mac mini, and a MacBook Pro that can attach or detach, with a resource-aware runtime that places work by each node’s available resources.</li>
+              <li>Designing disaggregated LLM inference that streams the KV cache from a prefill node to a decode node over a direct Ethernet link, with a custom KV format, transport, and scheduler, to measure when moving data between nodes beats recomputing it.</li>
+            </ul>
+            <ul class="tags" aria-label="Stack">
+              <li>Tailscale</li>
+              <li>WSL2</li>
+              <li>KV cache transfer</li>
+              <li>Scheduling</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="record record-done">
+          <p class="record-id">P-02</p>
+          <div class="record-head">
+            <h3>Automated Conflict of Interest Checker</h3>
+            <p class="org">Sacramento State and California FPPC · Team project</p>
+            <p class="status">FPPC recognized</p>
+          </div>
+          <div class="record-body">
+            <p class="when">Certificate of Recognition · California Fair Political Practices Commission · <time datetime="2026-12">December 2026</time></p>
+            <ul>
+              <li>Built an end-to-end pipeline that scrapes Sacramento and Sonoma County official filings with Selenium, cross-references each filer against Form 700 disclosures, and uses an LLM, either OpenAI or local Ollama, to flag likely conflicts.</li>
+              <li>Primary contributor, with about 90% of the code: SQLite storage, an in-process pipeline runner, macOS and Windows builds, and 81 contract and regression tests.</li>
+            </ul>
+            <ul class="tags" aria-label="Stack">
+              <li>Python</li>
+              <li>Selenium</li>
+              <li>SQLite</li>
+              <li>OpenAI</li>
+              <li>Ollama</li>
+            </ul>
+            <p class="record-links">
+              <a href="https://github.com/CSC131S2026/automated-conflict-of-interest-checker">Source</a>
+            </p>
           </div>
         </article>
 
         <article class="record record-live">
-          <p class="record-id">P-02</p>
+          <p class="record-id">P-03</p>
           <div class="record-head">
             <h3>Local LLM inference stack</h3>
             <p class="org">Personal · vLLM · WSL2 · Hermes Agent</p>
@@ -217,7 +256,7 @@
         </article>
 
         <article class="record record-done">
-          <p class="record-id">P-03</p>
+          <p class="record-id">P-04</p>
           <div class="record-head">
             <h3>Code2Code</h3>
             <p class="org">Personal</p>
@@ -229,28 +268,6 @@
               <a href="https://code2code-hazel.vercel.app/">Live site</a>
               <a href="https://github.com/bpoiko/code2code">Source</a>
             </p>
-          </div>
-        </article>
-
-        <article class="record record-paper">
-          <p class="record-id">P-04</p>
-          <div class="record-head">
-            <h3>Parker MiniPlayer</h3>
-            <p class="org">Personal · Electron</p>
-            <p class="status">Personal</p>
-          </div>
-          <div class="record-body">
-            <p>A small Electron app with an always-on-top window for following coding tutorials beside other desktop work.</p>
-            <p class="record-links">
-              <a href="https://github.com/bpoiko/parker-miniplayer/releases/tag/v1.0.0">Release v1.0.0</a>
-              <a href="https://github.com/bpoiko/parker-miniplayer">Source</a>
-            </p>
-            <ul class="tags" aria-label="Stack">
-              <li>Electron</li>
-              <li>JavaScript</li>
-              <li>HTML</li>
-              <li>CSS</li>
-            </ul>
           </div>
         </article>
 
@@ -299,31 +316,34 @@
             <section aria-labelledby="skill-languages">
               <h4 id="skill-languages">Languages</h4>
               <ul class="tags">
-                <li>Python</li>
-                <li>JavaScript</li>
-                <li>Java</li>
-                <li>SQL</li>
                 <li>C and C++</li>
+                <li>Python</li>
                 <li>PowerShell</li>
+                <li>SQL</li>
+                <li>Java</li>
+                <li>JavaScript</li>
               </ul>
             </section>
             <section aria-labelledby="skill-tools">
               <h4 id="skill-tools">Tools</h4>
               <ul class="tags">
-                <li>Pandas</li>
-                <li>Linux and WSL2</li>
-                <li>Git and GitHub</li>
+                <li>SYCL</li>
                 <li>vLLM, PyTorch, and OpenVINO</li>
+                <li>Linux and WSL2</li>
+                <li>Windows internals</li>
+                <li>Tailscale</li>
+                <li>Git and GitHub</li>
+                <li>Pandas and SQLite</li>
                 <li>React, Firebase, and Figma</li>
               </ul>
             </section>
             <section aria-labelledby="skill-areas">
               <h4 id="skill-areas">Areas</h4>
               <ul class="tags">
-                <li>Validation and workflow automation</li>
-                <li>Data processing</li>
-                <li>LLM inference benchmarking</li>
                 <li>GPU systems and heterogeneous inference</li>
+                <li>LLM inference benchmarking</li>
+                <li>Post-silicon bring-up and validation</li>
+                <li>Test automation and data pipelines</li>
               </ul>
             </section>
           </div>
@@ -356,9 +376,9 @@
             </a>
           </li>
           <li>
-            <a href="https://www.linkedin.com/in/braylon-parker-383750327" rel="me">
+            <a href="https://www.linkedin.com/in/braylonmatrix/" rel="me">
               <span>LinkedIn</span>
-              <span>braylon-parker</span>
+              <span>braylonmatrix</span>
             </a>
           </li>
         </ul>
